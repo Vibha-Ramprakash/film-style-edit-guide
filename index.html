@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The Calm Film-Style Edit · The Guide</title>
+<meta name="description" content="How to edit a talking video with AI in a calm, film-style look using Claude: what to film, which line gets which visual, and copy-paste prompts for the storyboard, the colour grade, the captions, hand-drawn overlays and sound.">
+<meta property="og:title" content="The Calm Film-Style Edit · The Guide"><meta property="og:image" content="https://vibha-ramprakash.github.io/film-style-edit-guide/img/underdog.jpg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,500;0,700;0,800;0,900;1,800&family=Caveat:wght@700&display=swap">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#0b0d1d;--card:#13162a;--line:#262a45;--ink:#f3f1f8;--mute:#a4a3b8;--mg:#FF2D9B;--cy:#19E3FF;--gd:#FFC83D;--mono:ui-monospace,Menlo,monospace}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:500 17px/1.55 Montserrat,system-ui,sans-serif;padding:20px max(16px,env(safe-area-inset-left)) 60px;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(90% 55% at 15% 0%,#ff2d9b26 0%,transparent 60%),radial-gradient(80% 50% at 95% 20%,#19e3ff1f 0%,transparent 60%),linear-gradient(#ffffff06 1px,transparent 1px),linear-gradient(90deg,#ffffff06 1px,transparent 1px);background-size:auto,auto,54px 54px,54px 54px}
+main{max-width:680px;margin:0 auto;display:flex;flex-direction:column;gap:26px}
+a{color:var(--cy)}
+.tag{font:500 12px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mute);display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:99px;padding:7px 12px;align-self:flex-start}
+.tag::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--mg);box-shadow:0 0 10px var(--mg)}
+h1{font:900 clamp(40px,11vw,64px)/.98 Montserrat;letter-spacing:-.03em;text-transform:uppercase}
+h1 em{font:700 clamp(42px,11.5vw,66px)/1 Caveat;text-transform:none;color:var(--mg);letter-spacing:0;display:block;text-shadow:0 3px 0 #000,0 0 26px #ff2d9b77}
+.lead{color:var(--mute);max-width:34em}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 20px;display:flex;flex-direction:column;gap:14px}
+.num{display:flex;align-items:center;gap:12px}
+.num i{font:900 22px/1 Montserrat;font-style:normal;width:44px;height:44px;border-radius:12px;background:var(--mg);color:#fff;display:grid;place-items:center;flex:none;box-shadow:0 0 22px #ff2d9b66}
+.num i.cy{background:var(--cy);color:#06121a;box-shadow:0 0 22px #19e3ff55}
+.num i.gd{background:var(--gd);color:#1a1300;box-shadow:0 0 22px #ffc83d55}
+.num img{width:44px;height:44px;border-radius:12px;flex:none}
+h2{font:900 24px/1.1 Montserrat;letter-spacing:-.02em}
+h2 small{display:block;font:500 12px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin-top:4px}
+h3{font:800 17px/1.25 Montserrat}
+ul,ol{padding-left:22px;display:flex;flex-direction:column;gap:7px}
+code{font:600 14px var(--mono);background:#0a0b17;border:1px solid var(--line);border-radius:6px;padding:1px 6px;color:#ffd6ec}
+.prompt{position:relative;background:#080913;border:1px solid var(--line);border-radius:12px;padding:16px 16px 14px;font:500 14.5px/1.55 var(--mono);white-space:pre-wrap;color:#e7e5f2;overflow-wrap:anywhere}
+.prompt b{display:block;font:500 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin-bottom:10px;padding-right:76px;line-height:1.4}
+.copy{position:absolute;right:10px;top:10px;font:700 12px/1 Montserrat;background:var(--ink);color:#000;border:0;border-radius:99px;padding:8px 12px;cursor:pointer}
+.note{border-left:3px solid var(--mg);padding:4px 0 4px 12px;color:#d6d3e4}
+.note.cy{border-color:var(--cy)}
+.need{display:flex;flex-wrap:wrap;gap:8px}
+.need span{font:700 14px/1 Montserrat;background:#1b1e36;border:1px solid var(--line);border-radius:99px;padding:9px 13px}
+.toc{display:grid;gap:8px}
+.toc a{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);background:#0f1124;border:1px solid var(--line);border-radius:14px;padding:12px 14px;font:800 16px/1.2 Montserrat}
+.toc a span{font:900 13px/1 var(--mono);color:var(--mg);min-width:22px}
+.shot{border-radius:14px;border:1px solid var(--line);overflow:hidden;background:#fff}
+.shot img{display:block;width:100%;height:auto}
+.cap{font:500 12px/1.4 var(--mono);color:var(--mute);letter-spacing:.04em}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+td{padding:9px 8px;border-top:1px solid var(--line);vertical-align:top}
+td:first-child{white-space:nowrap}
+td code{font-size:13px}
+.logos{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;background:#fff;color:#111;border-radius:12px;padding:10px 14px;font:800 16px Montserrat}
+.logo img{width:30px;height:30px}
+.cta{background:linear-gradient(160deg,#2a1030,#13162a);border-color:#5a1d4a;text-align:center;align-items:center}
+.btn{display:inline-block;font:900 17px/1 Montserrat;background:var(--mg);color:#fff;text-decoration:none;border-radius:99px;padding:16px 24px;box-shadow:0 10px 30px #ff2d9b44}
+.sig{font:700 34px/1 Caveat;color:var(--mg)}
+footer{color:var(--mute);font-size:13px;text-align:center}
+
+table.w td:first-child{white-space:normal;font-weight:700;width:30%}
+.shot.dk{background:#070b08}
+.two{display:grid;gap:10px}
+.btn.ghost{background:transparent;border:1px solid #5a1d4a;box-shadow:none;color:var(--ink);font-size:15px;padding:13px 20px}
+</style></head>
+<body><main>
+<span class="tag">The full guide · the calm film-style edit</span>
+<h1>The calm film-style edit <em>how Claude edited my underdog reel</em></h1>
+<p class="lead">That reel was one take on my phone, filmed at almost 1am. Claude did the edit, and I approved every single part. This is the full walk-through, so you can try the same calm, film-style edit on your own video.</p>
+<p class="note">It drafts, you approve. Claude does the cutting and the building. You decide what stays.</p>
+<div class="need"><span>Claude (the Code tab)</span><span>One talking video</span><span>8 to 10 proof clips</span><span>One music track</span></div>
+<div class="shot dk"><img src="img/raw-vs-edited.jpg" alt="The finished reel: the edit on top and the raw take underneath" style="max-width:360px;margin:0 auto"></div>
+<nav class="toc">
+<a href="#rules"><span>01</span>The 5 rules</a>
+<a href="#proof"><span>02</span>Film your proof first</a>
+<a href="#lines"><span>03</span>What each line gets</a>
+<a href="#storyboard"><span>04</span>The storyboard prompt</a>
+<a href="#look"><span>05</span>The look</a>
+<a href="#captions"><span>06</span>The captions</a>
+<a href="#drawings"><span>07</span>Drawings and little overlays</a>
+<a href="#sound"><span>08</span>Sound</a>
+<a href="#review"><span>09</span>Review it, then export</a>
+<a href="#honest"><span>10</span>The honest bit</a>
+</nav>
+<section class="card" id="rules">
+<div class="num"><i class="">1</i><h2>The 5 rules<small>what makes it feel like a little film</small></h2></div>
+<ol><li><b>Plain talk stays plain.</b> When I'm just talking, it's my face and one small lower-case caption. Nothing else moves.</li><li><b>Name a thing, show the real thing.</b> When I say "building in public", my real reels slide in. When I say "almost 1am", my actual phone shows 12:53. No stock clips, ever.</li><li><b>Captions only change shape on the big lines.</b> A question builds word by word. A big claim becomes a little drawing or a checklist. Everything else stays small.</li><li><b>One accent colour.</b> One red, used a handful of times, so it actually means something when it shows up.</li><li><b>Hard cuts, calm music.</b> No spinning transitions and no whoosh sounds. One thoughtful track underneath, and the cuts land on my words.</li></ol>
+<div class="shot dk"><img src="img/underdog.jpg" alt="The underdog frame from the reel: one big red word beside me" loading="lazy"></div><p class="cap">one big word, one colour, never over my face</p>
+</section>
+<section class="card" id="proof">
+<div class="num"><i class="cy">2</i><h2>Film your proof first<small>ten minutes, before you edit anything</small></h2></div>
+<p>This style lives on real footage, so I want you to film the things you talk about. Phone clips of 4 to 5 seconds are perfect, and you don't need to talk in them. Aim for 8 to 10.</p>
+<table class="w"><tr><td>A number or a time</td><td>The real screen or object that shows it</td></tr><tr><td>A tool or an app</td><td>Your screen with it open, filmed with your phone</td></tr><tr><td>"Every day"</td><td>Your hands typing, your desk, your coffee</td></tr><tr><td>Something that went wrong</td><td>The error, the messy notes, your actual face that day</td></tr><tr><td>Something you made</td><td>The result on its own, no text on it</td></tr><tr><td>"When I started"</td><td>An old clip or photo of you, left exactly as it was filmed</td></tr></table>
+<p class="note cy">If you can't film something for real, just leave that line on your face. A calm face beats a fake clip every time.</p>
+</section>
+<section class="card" id="lines">
+<div class="num"><i class="gd">3</i><h2>What each line gets<small>the part that makes it feel edited by a person</small></h2></div>
+<p>Every sentence in your video is one of these, and each one gets a different treatment.</p>
+<table class="w"><tr><td>Plain talk</td><td>Your face, held. Small lower-case caption at the bottom.</td></tr><tr><td>A thing you can show</td><td>Hard cut to the real clip, just before the word. The caption keeps running.</td></tr><tr><td>A number with proof</td><td>The real screen or object. Nothing added, maybe a thin hand-drawn ring around it.</td></tr><tr><td>A question</td><td>Your face. The caption builds one word at a time.</td></tr><tr><td>A big claim</td><td>Your face or a simple drawing. The caption stacks beside you.</td></tr><tr><td>A contrast</td><td>The camera moves across. The small thing in small type, the big thing in big type.</td></tr><tr><td>A list of three</td><td>One clip per item, side by side. One word per item.</td></tr><tr><td>The punchline</td><td>One big word in your accent colour, beside you.</td></tr></table>
+<p class="note">You only change the caption's shape three to five times in the whole video. That's what keeps it calm.</p>
+</section>
+<section class="card" id="storyboard">
+<div class="num"><i class="">4</i><h2>The storyboard prompt<small>fix it on paper before anything gets built</small></h2></div>
+<p>Open Claude, drop in your talking video and your proof clips, and paste this.</p><div class="prompt"><b>Paste into Claude</b><button class="copy">Copy</button>I want you to edit this talking video in a calm, film-style look.
+
+First, transcribe it with word timings. Then show me a storyboard table before you edit anything: one row per sentence, with the caption, what is on screen, and the exact second it starts. Wait for my yes.
+
+The rules:
+1. Plain talk = my face and one small lower-case caption at the bottom.
+2. When I name something I filmed, hard cut to that clip just before the word, for at least 1.2 seconds, and keep the caption running.
+3. Change the caption&#x27;s shape only for a question, a big claim, a contrast or the punchline. Three to five times in the whole video.
+4. One accent colour. Hard cuts only. No whoosh sounds.
+5. Never put text over my face.
+
+After I approve the storyboard, build it and show me a short preview before you render the full video.</div>
+</section>
+<section class="card" id="look">
+<div class="num"><i class="cy">5</i><h2>The look<small>the room goes dark, you stay lit</small></h2></div>
+<p>My room is actually bright and cream. The film look comes from grading the room and me separately.</p><div class="prompt"><b>Paste into Claude</b><button class="copy">Copy</button>Grade this video like a calm night-time film: dark teal shadows, warm amber light, soft glow on the highlights, a little grain and darker corners. Keep my face the brightest thing in the frame and keep my skin looking like my skin.
+
+Show me one frame before and after first. Don&#x27;t grade the whole video until I say yes. Leave my old clips ungraded so &quot;then&quot; looks different from &quot;now&quot;.</div>
+</section>
+<section class="card" id="captions">
+<div class="num"><i class="gd">6</i><h2>The captions<small>small, lower case, and quiet</small></h2></div>
+<div class="prompt"><b>Paste into Claude</b><button class="copy">Copy</button>Captions: one clean sans-serif font, medium weight, all lower case, tight spacing, warm white, no box and no shadow. Small, at the bottom centre.
+
+For a question, build it one word at a time on the exact word.
+For a big claim, stack it beside me in two sizes: the small words small, the important words big.
+For the punchline, one big word in my accent colour beside me.
+Never cover my face. Show me every caption in the storyboard first.</div>
+</section>
+<section class="card" id="drawings">
+<div class="num"><i class="">7</i><h2>Drawings and little overlays<small>the moments people remember</small></h2></div>
+<p>Each one is just a sentence to Claude. These are the exact kinds of asks I made.</p><div class="shot dk"><img src="img/stick-figure.jpg" alt="My video shrinks to the left and a stick figure waves on the right" loading="lazy"></div><p class="cap">"joined": my frame makes room and a stick figure sketches in</p><div class="prompt"><b>The stick figure</b><button class="copy">Copy</button>On &quot;joined&quot;, shrink my video to the left and draw a funny stick figure on the right, sketched in like stop motion. On &quot;left&quot;, throw the stick figure off the screen and let my video take the full frame again.</div><div class="prompt"><b>The checklist</b><button class="copy">Copy</button>On &quot;actually works&quot;, start a small checklist beside me: the first row gets a tick drawn on. Add the next two rows unticked when I say them.</div><div class="prompt"><b>The count-up</b><button class="copy">Copy</button>When I say the number, count it up beside me with 100 small dots filling in, one per thousand.</div><div class="prompt"><b>The ring</b><button class="copy">Copy</button>Draw a thin hand-drawn ring around the time on my phone. It should follow the phone and never cover the numbers.</div><div class="shot dk"><img src="img/skyline.jpg" alt="A tiny stick figure girl in front of a hand-drawn skyline with real app icons" loading="lazy"></div><p class="cap">"the biggest companies": a drawing can carry a whole line</p><p class="note">Keep it to four or five of these. More than that and it stops feeling calm.</p>
+</section>
+<section class="card" id="sound">
+<div class="num"><i class="cy">8</i><h2>Sound<small>one thoughtful track, timed to your words</small></h2></div>
+<div class="prompt"><b>Paste into Claude</b><button class="copy">Copy</button>Add my music track under the whole video, about 13 dB quieter than my voice. Listen for the quiet moment in the track and line it up so the silence lands right before my heaviest line, and the music comes back on it.
+
+Add a soft tick when a clip lands and a soft pop when a caption stacks. No whoosh, no riser. Mix the final video to -14 LUFS.</div>
+</section>
+<section class="card" id="review">
+<div class="num"><i class="gd">9</i><h2>Review it, then export<small>it drafts, you approve</small></h2></div>
+<p>These are real notes I sent on my reel, so you can see how small and plain they can be.</p><ul><li>"It looks like there's a ghost in the room. Check what's glitching."</li><li>"Make that word red instead of green."</li><li>"When I say 'the big ones', pan the camera to the other side."</li><li>"That caption should say 'editing', not 'anything'."</li><li>"Put the whole question neatly on the left, and make it bigger."</li></ul><p>You don't need editing words. Say what you see and what you want instead.</p><div class="prompt"><b>When you are happy</b><button class="copy">Copy</button>Render the final video at 1080p. Then make a second version in 9:16: my edit on top, my raw take smaller underneath, on a plain black background, with a small title at the top.</div><div class="shot dk"><img src="img/raw-vs-edited.jpg" alt="Raw versus edited: the edit on top, the raw take underneath" loading="lazy" style="max-width:360px;margin:0 auto"></div><p class="cap">the raw-under-edited version is the one that gets people asking how you made it</p>
+</section>
+<section class="card" id="honest">
+<div class="num"><i class="">!</i><h2>The honest bit<small>what you are signing up for</small></h2></div>
+<ul><li><b>Setup is the fiddly part.</b> The first hour is usually installing things and not editing.</li><li><b>It takes rounds.</b> I sent notes on almost every beat before I was happy.</li><li><b>Credits run out.</b> Long edits can eat through a plan right when you're about to export, so approve your storyboard and save as you go.</li><li><b>Music is on you.</b> Use a track you have the rights to, or add the song inside Instagram when you post.</li></ul><p class="note">These prompts are the starter recipe. My reel also used my own Studio setup and a lot of rounds of notes, so yours won't be a copy of mine on the first try, and that's completely fine.</p>
+</section>
+<section class="card cta">
+<h2>Don't want to set any of it up?</h2>
+<p class="lead">I'm building Hop, an AI video editor for your phone. You add a raw video, pick a style, and change anything by just talking to it. This film-style edit is becoming a template inside it, and the waitlist gets 50% off the first 30 days at launch.</p>
+<a class="btn" href="https://hopstudio.app/waitlist">Join the Hop waitlist 🐇</a>
+<p>Already use Claude and like to tinker? Hop Studio runs inside Claude today: 220+ video effects and my editable storyboard, $89, with 30 days of the Hop app free.</p>
+<a class="btn ghost" href="https://www.vibha.is/ai-video-studio">Get Hop Studio 🎁</a>
+<p class="sig">Love, Vibha</p>
+</section>
+<footer>@vibha.in.progress · the full version of this style is coming to Hop, follow to hear first</footer>
+</main>
+<script>document.querySelectorAll('.copy').forEach(b=>b.onclick=()=>{const t=b.parentElement.cloneNode(true);t.querySelectorAll('b,button').forEach(n=>n.remove());navigator.clipboard.writeText(t.textContent.trim());b.textContent='Copied ✓';setTimeout(()=>b.textContent='Copy',1500)});</script>
+</body></html>
